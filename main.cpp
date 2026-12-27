@@ -16,6 +16,7 @@ const float cell_size=2.0f;
 int grid_width,grid_height;
 vector<vector<int>> grid;
 const float P=4.0f;
+const float V=8.0f;
 
 
 void render(const vector<Particle>&particles,int width,int height){
@@ -66,7 +67,7 @@ void calculate_density(vector<Particle>&particles){
     }
 }
 
-void calculate_pressure(vector<Particle>&particles){
+void calculate_forces(vector<Particle>&particles){//handles both pres and visc
     for(auto&p:particles){
         if(p.iswall||p.density<=0.0)continue;
         int cx=floor(p.pos.real()/cell_size);
@@ -87,6 +88,9 @@ void calculate_pressure(vector<Particle>&particles){
                     float w=1.0f-r/2.0f;
                     float pressure=P*w*(p.density+q.density-3.0)/p.density;
                     p.force+=delta*pressure;
+
+                    float viscosity=V*w/p.density;
+                    p.force+=(q.vel-p.vel)*viscosity;
                 }
             }
         }
@@ -141,7 +145,7 @@ int main(int argc,char* argv[]){
             for(auto&p:particles){
                 p.force=g; //clean the force from previous frame
             }
-            calculate_pressure(particles);
+            calculate_forces(particles);
             for(auto&particle:particles){
                 if(particle.iswall)continue;
                 particle.vel+=particle.force*float(0.1);
