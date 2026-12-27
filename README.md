@@ -6,7 +6,7 @@ You can create custom containers, waterfalls, obstacles, or even pass in a sourc
 
 ## Demo
 
-<video src="assets/demo.mp4" controls muted loop playsinline></video>
+<video src="./assets/demo.mp4" controls muted loop playsinline></video>
 
 ## Getting Started
 
