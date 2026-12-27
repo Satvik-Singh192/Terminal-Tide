@@ -6,7 +6,7 @@ You can create custom containers, waterfalls, obstacles, or even pass in a sourc
 
 ## Demo
 
-<video src="./assets/demo.mp4" controls muted loop playsinline></video>
+![Terminal-Tide Demo](assets/demo.gif)
 
 ## Getting Started
 
