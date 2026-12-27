@@ -45,8 +45,23 @@ void build_grid(vector<Particle>&pp){
 void calculate_density(vector<Particle>&particles){
     for(auto&p:particles){
         if(p.iswall){p.density=9.0;continue;}
+        p.density=1.0;
         int cx=floor(p.pos.real()/cell_size);
-        int cy=floor(p.)
+        int cy=floor(p.pos.imag()/cell_size);
+
+        for(int dx=-1;dx<=1;dx++){
+            for(int dy=-1;dy<=1;dy++){
+                int nx=cx+dx,ny=cy+dy;
+                if(nx<0||nx>=grid_width||ny<0||ny>=grid_height)continue;
+                for(auto&j:grid[ny*grid_width+nx]){
+                    auto&q=particles[j];
+                    float r2=norm(p.pos-q.pos);
+                    if(r2>=4.0f)continue;
+                    float r=sqrt(r2);float w=1.0f-(r/2.0f);
+                    p.density+=w*w;
+                }
+            }
+        }
     }
 }
 int main(int argc,char* argv[]){
