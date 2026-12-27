@@ -16,19 +16,34 @@ const float cell_size=2.0f;
 int grid_width,grid_height;
 vector<vector<int>> grid;
 const float P=4.0f;
-const float V=8.0f;
+const float V=6.5f;
 
 
 void render(const vector<Particle>&particles,int width,int height){
+    const char glyphs[16]={//dis is gpt given cuz no way i am manually deciding 16 glyphs
+        ' ','.','.','-',
+        '\'','|','/','/',
+        '\'','\\','|','\\',
+        '_','\\','/','#'
+    };
+    vector<vector<bool>>occupied(height+1,vector<bool>(width+1,false));
+    for(auto&p:particles){
+        int x=round(p.pos.real());
+        int y=round(p.pos.imag()/2.0f);
+        if(x<0||y<0||x>width||y>height)continue;
+        occupied[y][x]=true;
+    }
     vector<string>canvas(height,string(width,' '));
     cout<<"\x1b[H";
-    for(auto&p:particles){
-        int x=floor(p.pos.real());
-        int y=floor(p.pos.imag()/2.0);
-
-        if(x<0||x>=width||y<0||y>=height)continue;
-        if(p.iswall)canvas[y][x]='#';
-        else canvas[y][x]='.';
+    for(int y=0;y<height;y++){
+        for(int x=0;x<width;x++){
+            int mask=0;
+            if(occupied[y][x])mask|=1;//0th bit -> top left
+            if(occupied[y][x+1])mask|=2;//1tg bit-> top r
+            if(occupied[y+1][x])mask|=4;//2ndbit ->bot l
+            if(occupied[y+1][x+1])mask|=8;//3rd bit->bot r
+            canvas[y][x]=glyphs[mask];
+        }
     }
     for(auto&line:canvas)cout<<line<<'\n';
     cout<<"\x1b[J"<<flush;
