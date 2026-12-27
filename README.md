@@ -1,6 +1,6 @@
-# GlyphFlow
+# Terminal-Tide
 
-GlyphFlow is a terminal-based 2D fluid simulator written in C++. It takes any plain-text file as input, turns its contents into fluid particles and solid walls, and simulates them in real time directly inside your terminal.
+Terminal-Tide is a terminal-based 2D fluid simulator written in C++. It takes any plain-text file as input, turns its contents into fluid particles and solid walls, and simulates them in real time directly inside your terminal.
 
 You can create custom containers, waterfalls, obstacles, or even pass in a source code file and watch its contents melt into fluid.
 
